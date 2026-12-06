@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>XYZ — Engineering College, South Delhi</title>
+<meta name="description" content="XYZ is an engineering college in South Delhi building the engineers who build the future." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0a0e13;
+    --ink-2: #10161f;
+    --paper: #f2efe8;
+    --acid: #c8ff2e;
+    --mint: #71f5c5;
+    --lav: #b5a6ff;
+    --orange: #ff7a4f;
+    --line: rgba(242, 239, 232, .14);
+    --muted: #9aa2ac;
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+    --max: 1220px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Space Grotesk", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--acid); color: var(--ink); }
+
+  a { color: inherit; text-decoration: none; }
+
+  .mono {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .wrap {
+    width: min(92vw, var(--max));
+    margin: 0 auto;
+  }
+
+  .noise {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+  }
+
+  .cursor-glow {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    width: 340px;
+    height: 340px;
+    margin: -170px 0 0 -170px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(200, 255, 46, .13), transparent 65%);
+    mix-blend-mode: screen;
+    transform: translate3d(-500px, -500px, 0);
+    transition: opacity .4s ease;
+  }
+
+  body.is-touch .cursor-glow { display: none; }
+
+  /* header */
+  .site-head {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    transition: background .3s ease, border-color .3s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  .site-head.scrolled {
+    background: rgba(10, 14, 19, .82);
+    backdrop-filter: blur(14px);
+    border-color: var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 78px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    font-size: 1.32rem;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--acid);
+    color: var(--ink);
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: transform .3s var(--ease-out);
+  }
+
+  .brand:hover .brand-mark { transform: rotate(-12deg) scale(1.05); }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .nav-links a {
+    position: relative;
+    font-size: .82rem;
+    color: #c4c9d0;
+    transition: color .2s ease;
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 1px;
+    background: var(--acid);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s var(--ease-out);
+  }
+
+  .nav-links a:hover { color: var(--paper); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border: 1px solid var(--paper);
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 600;
+    transition: background .25s ease, color .25s ease, transform .16s var(--ease-out);
+  }
+
+  .nav-cta:hover { background: var(--paper); color: var(--ink); }
+  .nav-cta:active { transform: scale(.97); }
+
+  .menu-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--paper);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  /* hero */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding: 130px 0 80px;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 77% 24%, rgba(113, 245, 197, .11), transparent 26%),
+      radial-gradient(circle at 16% 76%, rgba(181, 166, 255, .12), transparent 28%),
+      radial-gradient(circle at 50% 40%, transparent 0, transparent 30%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .09;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(360px, .8fr);
+    gap: 60px;
+    align-items: end;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 26px;
+    color: var(--mint);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .7rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: var(--mint);
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(3.4rem, 8.2vw, 8.2rem);
+    line-height: .88;
+    letter-spacing: -.075em;
+    font-weight: 700;
+  }
+
+  .hero h1 .outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--paper);
+  }
+
+  .hero h1 .acid {
+    color: var(--acid);
+  }
+
+  .hero-sub {
+    max-width: 560px;
+    margin: 32px 0 0;
+    color: #b7bdc6;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 38px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .86rem;
+    cursor: pointer;
+    transition: transform .16s var(--ease-out), background .25s ease, color .25s ease, border-color .25s ease;
+  }
+
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--acid); color: var(--ink); }
+  .btn-primary:hover { background: #d7ff63; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--paper); background: transparent; }
+  .btn-ghost:hover { border-color: var(--paper); }
+
+  .magnetic { transform: translate3d(0, 0, 0); }
+
+  .tilt {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .hero-visual {
+    position: relative;
+    min-height: 440px;
+    display: grid;
+    place-items: center;
+  }
+
+  .orb {
+    position: relative;
+    width: min(88%, 380px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(242, 239, 232, .22);
+    background:
+      radial-gradient(circle at 38% 32%, rgba(200, 255, 46, .24), transparent 38%),
+      radial-gradient(circle at 72% 64%, rgba(181, 166, 255, .22), transparent 38%),
+      var(--ink-2);
+    box-shadow: inset 0 0 60px rgba(200, 255, 46, .06), 0 0 90px rgba(113, 245, 197, .1);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .orb::before, .orb::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(242, 239, 232, .18);
+  }
+
+  .orb::before { inset: 13%; border-style: dashed; animation: spin 20s linear infinite; }
+  .orb::after { inset: 30%; background: rgba(200, 255, 46, .05); }
+
+  .orb-core {
+    position: absolute;
+    inset: 41%;
+    background: var(--acid);
+    border-radius: 50%;
+    box-shadow: 0 0 45px rgba(200, 255, 46, .7);
+  }
+
+  .orb-label {
+    position: absolute;
+    top: -20px;
+    right: -8px;
+    padding: 9px 12px;
+    border: 1px solid rgba(113, 245, 197, .35);
+    background: rgba(7, 10, 14, .9);
+    border-radius: 10px;
+    color: var(--mint);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .62rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+  }
+
+  .orb-label.second {
+    top: auto;
+    right: auto;
+    bottom: 18px;
+    left: -30px;
+    color: var(--lav);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .scroll-line {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .62rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line span {
+    width: 1px;
+    height: 46px;
+    background: linear-gradient(var(--paper), transparent);
+    animation: drip 1.8s ease-in-out infinite;
+  }
+
+  @keyframes drip {
+    0% { transform: scaleY(0); transform-origin: top; }
+    45% { transform: scaleY(1); transform-origin: top; }
+    55% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* shared sections */
+  section { scroll-margin-top: 78px; }
+
+  .section {
+    position: relative;
+    padding: 120px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    color: var(--mint);
+  }
+
+  .section-label::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+  }
+
+  .section h2 {
+    margin: 0;
+    font-size: clamp(2.4rem, 5.6vw, 5.4rem);
+    line-height: .96;
+    letter-spacing: -.06em;
+    max-width: 780px;
+  }
+
+  .section h2 .acid { color: var(--acid); }
+  .section h2 .outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--paper);
+  }
+
+  .lead {
+    margin: 26px 0 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    max-width: 620px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* marquee */
+  .marquee {
+    overflow: hidden;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--acid);
+    color: var(--ink);
+    transform: rotate(-1.4deg) scale(1.02);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 46px;
+    animation: slide 24s linear infinite;
+  }
+
+  .marquee-track span {
+    display: flex;
+    align-items: center;
+    gap: 46px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .marquee-track b {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 400;
+  }
+
+  @keyframes slide {
+    to { transform: translateX(-50%); }
+  }
+
+  /* stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 90px;
+  }
+
+  .stat {
+    background: var(--ink);
+    padding: 28px 26px;
+  }
+
+  .stat strong {
+    display: block;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    line-height: 1;
+    letter-spacing: -.06em;
+    color: var(--paper);
+  }
+
+  .stat strong em {
+    font-style: normal;
+    color: var(--acid);
+  }
+
+  .stat span {
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: .84rem;
+  }
+
+  /* programs */
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 60px;
+  }
+
+  .program {
+    position: relative;
+    min-height: 320px;
+    background: var(--ink-2);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: background .35s ease;
+  }
+
+  .program::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 110%, rgba(200, 255, 46, .22), transparent 55%);
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+
+  .program:hover { background: #161e2a; }
+  .program:hover::after { opacity: 1; }
+
+  .program-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .program-num {
+    color: var(--muted);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .68rem;
+  }
+
+  .program-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--acid);
+    font-size: 1.2rem;
+  }
+
+  .program h3 {
+    position: relative;
+    z-index: 1;
+    margin: 60px 0 0;
+    font-size: 1.7rem;
+    letter-spacing: -.04em;
+    line-height: 1;
+  }
+
+  .program p {
+    position: relative;
+    z-index: 1;
+    margin: 18px 0 0;
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: .9rem;
+  }
+
+  /* why */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 60px;
+    align-items: start;
+    margin-top: 70px;
+  }
+
+  .why-copy {
+    grid-column: span 5;
+  }
+
+  .why-copy h3 {
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    letter-spacing: -.05em;
+    line-height: .98;
+  }
+
+  .why-list {
+    grid-column: span 7;
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .why-item {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 20px;
+    padding: 26px;
+    background: var(--ink);
+    transition: background .3s ease;
+  }
+
+  .why-item:hover { background: var(--ink-2); }
+
+  .why-item .idx {
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--acid);
+    font-size: .75rem;
+  }
+
+  .why-item h4 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+  }
+
+  .why-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.55;
+  }
+
+  /* research */
+  .research-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+  }
+
+  .research-list {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 60px;
+  }
+
+  .research-item {
+    display: grid;
+    grid-template-columns: .8fr 2fr 1fr auto;
+    gap: 22px;
+    align-items: center;
+    padding: 26px;
+    background: var(--ink);
+    transition: background .3s ease, transform .3s var(--ease-out);
+  }
+
+  .research-item:hover { background: var(--ink-2); }
+  .research-item:hover .arrow { transform: translateX(6px); color: var(--acid); }
+
+  .research-item .tag {
+    color: var(--mint);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .research-item h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: -.03em;
+  }
+
+  .research-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+
+  .arrow {
+    color: var(--muted);
+    transition: transform .3s var(--ease-out), color .3s ease;
+  }
+
+  /* campus */
+  .campus-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 20px;
+    margin-top: 60px;
+  }
+
+  .campus-card {
+    position: relative;
+    min-height: 380px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    align-items: end;
+    padding: 26px;
+    background: #131b25;
+  }
+
+  .campus-card.tall { min-height: 460px; }
+
+  .campus-art {
+    position: absolute;
+    inset: 0;
+  }
+
+  .campus-art .block {
+    position: absolute;
+    border: 1px solid rgba(242, 239, 232, .13);
+  }
+
+  .campus-card .copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .campus-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.7rem;
+    letter-spacing: -.04em;
+  }
+
+  .campus-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  .campus-grid-right {
+    display: grid;
+    gap: 20px;
+  }
+
+  /* apply */
+  .apply {
+    position: relative;
+    padding: 120px 0;
+    background: var(--acid);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .apply::before, .apply::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(10, 14, 19, .2);
+    border-radius: 50%;
+  }
+
+  .apply::before { width: 420px; height: 420px; right: -120px; top: -160px; }
+  .apply::after { width: 260px; height: 260px; left: -80px; bottom: -110px; }
+
+  .apply-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 50px;
+    align-items: end;
+  }
+
+  .apply h2 {
+    margin: 0;
+    font-size: clamp(3.2rem, 7vw, 7rem);
+    line-height: .86;
+    letter-spacing: -.075em;
+  }
+
+  .apply p {
+    margin: 30px 0 0;
+    max-width: 560px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .apply .btn {
+    min-width: 210px;
+    background: var(--ink);
+    color: var(--paper);
+    white-space: nowrap;
+  }
+
+  .apply .btn:hover { background: #1d2733; }
+
+  /* footer */
+  .footer {
+    padding: 60px 0 30px;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .footer-brand {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -.05em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 60px;
+  }
+
+  .footer-col {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+
+  .footer-col h5 {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .footer-col a {
+    color: #c4c9d0;
+    font-size: .88rem;
+    transition: color .2s ease;
+  }
+
+  .footer-col a:hover { color: var(--acid); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 26px;
+    color: var(--muted);
+    font-size: .76rem;
+  }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .menu-btn { display: grid; place-items: center; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .programs-grid { grid-template-columns: 1fr; }
+    .why-copy, .why-list { grid-column: span 12; }
+    .research-item { grid-template-columns: 1fr; }
+    .research-head { flex-direction: column; align-items: start; }
+    .campus-grid { grid-template-columns: 1fr; }
+    .apply-inner { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; }
+    .footer-links { flex-wrap: wrap; gap: 34px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .marquee-track, .orb, .orb::before, .scroll-line span { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<header class="site-head" id="site-head">
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="XYZ home">
+      <span class="brand-mark">X</span>
+      <span>XYZ</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#programs">Programs</a>
+      <a href="#why">Why XYZ</a>
+      <a href="#research">Research</a>
+      <a href="#campus">Campus</a>
+      <a class="nav-cta" href="#apply">Apply now <span aria-hidden="true">→</span></a>
+    </nav>
+    <button class="menu-btn" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-grid"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">South Delhi · Est. 2009</div>
+        <h1>Build<br /><span class="outline">the</span><br /><span class="acid">future.</span></h1>
+        <p class="hero-sub">XYZ is where ambitious engineers turn curiosity into systems that matter — from clean energy to intelligent machines. No assembly lines. Just builders.</p>
+        <div class="hero-actions">
+          <a href="#apply" class="btn btn-primary magnetic">Start your application <span aria-hidden="true">→</span></a>
+          <a href="#programs" class="btn btn-ghost magnetic">Explore programs</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orb">
+          <div class="orb-core"></div>
+          <div class="orb-label">CSE · 04</div>
+          <div class="orb-label second">Robotics · 08</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-line">Scroll <span></span></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Computer Science <b>✦</b> Robotics <b>✦</b> AI &amp; Data <b>✦</b> Electronics <b>✦</b> Mechanical <b>✦</b> Civil <b>✦</b></span>
+      <span>Computer Science <b>✦</b> Robotics <b>✦</b> AI &amp; Data <b>✦</b> Electronics <b>✦</b> Mechanical <b>✦</b> Civil <b>✦</b></span>
+    </div>
+  </div>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-label mono reveal">01 · The college</div>
+      <h2 class="reveal">Small enough to know you. <span class="acid">Bold enough</span> to back you.</h2>
+      <p class="lead reveal">For 17 years, XYZ has been a launchpad in the heart of South Delhi — a place where classroom ideas turn into working prototypes before the semester ends.</p>
+      <div class="stats">
+        <div class="stat reveal"><strong><span data-count="4200" data-suffix="+">0+</span></strong><span>students on campus</span></div>
+        <div class="stat reveal"><strong><span data-count="96" data-suffix="%">0%</span></strong><span>placement rate</span></div>
+        <div class="stat reveal"><strong><span data-count="38">0</span></strong><span>active research labs</span></div>
+        <div class="stat reveal"><strong><span data-count="120" data-suffix="+">0+</span></strong><span>industry partners</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="programs">
+    <div class="wrap">
+      <div class="section-label mono reveal">02 · Programs</div>
+      <h2 class="reveal">Choose your <span class="outline">instrument.</span></h2>
+      <div class="programs-grid">
+        <a href="#apply" class="program reveal tilt">
+          <div class="program-top"><span class="program-num">01</span><span class="program-icon">⌁</span></div>
+          <div><h3>Computer Science &amp; AI</h3><p>Systems, intelligence and the software that runs the modern world.</p></div>
+        </a>
+        <a href="#apply" class="program reveal tilt">
+          <div class="program-top"><span class="program-num">02</span><span class="program-icon">◈</span></div>
+          <div><h3>Robotics &amp; Mechatronics</h3><p>From actuation to autonomy — build machines that move with purpose.</p></div>
+        </a>
+        <a href="#apply" class="program reveal tilt">
+          <div class="program-top"><span class="program-num">03</span><span class="program-icon">↯</span></div>
+          <div><h3>Electronics &amp; IoT</h3><p>Connected hardware, low-power systems and everything between.</p></div>
+        </a>
+        <a href="#apply" class="program reveal tilt">
+          <div class="program-top"><span class="program-num">04</span><span class="program-icon">✦</span></div>
+          <div><h3>Mechanical Design</h3><p>Materials, energy and precision engineering for a physical world.</p></div>
+        </a>
+        <a href="#apply" class="program reveal tilt">
+          <div class="program-top"><span class="program-num">05</span><span class="program-icon">▦</span></div>
+          <div><h3>Civil &amp; Urban Systems</h3><p>Infrastructure that makes dense, fast-moving cities better to live in.</p></div>
+        </a>
+        <a href="#apply" class="program reveal tilt">
+          <div class="program-top"><span class="program-num">06</span><span class="program-icon">∞</span></div>
+          <div><h3>Applied Mathematics</h3><p>The sharpest tool in every engineer's kit, taught like it matters.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-label mono reveal">03 · The XYZ way</div>
+      <div class="why-grid">
+        <div class="why-copy reveal">
+          <h2>Engineering is a <span class="acid">practice</span>, not a syllabus.</h2>
+        </div>
+        <div class="why-list">
+          <div class="why-item reveal"><span class="idx">01</span><div><h4>Build from day one</h4><p>First-year students ship working projects, not just theory notes.</p></div></div>
+          <div class="why-item reveal"><span class="idx">02</span><div><h4>Faculty who still build</h4><p>Mentors with real product, startup and lab experience — not just lectures.</p></div></div>
+          <div class="why-item reveal"><span class="idx">03</span><div><h4>Delhi is your lab</h4><p>Partnerships, transit and energy projects with the city around you.</p></div></div>
+          <div class="why-item reveal"><span class="idx">04</span><div><h4>Outcomes, not prestige</h4><p>Recruiters return for our graduates' ability to ship, adapt and lead.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="research">
+    <div class="wrap">
+      <div class="section-label mono reveal">04 · Research</div>
+      <div class="research-head">
+        <h2 class="reveal">Work that leaves the <span class="outline">lab.</span></h2>
+        <p class="lead reveal">Four flagship labs turning student curiosity into usable technology.</p>
+      </div>
+      <div class="research-list">
+        <a href="#apply" class="research-item reveal"><span class="tag">Energy</span><h3>Grid-Edge Storage</h3><p>Making clean power dependable for South Delhi's densest blocks.</p><span class="arrow">→</span></a>
+        <a href="#apply" class="research-item reveal"><span class="tag">Mobility</span><h3>Autonomous Campus Shuttle</h3><p>A low-speed fleet learning real traffic, one safe kilometer at a time.</p><span class="arrow">→</span></a>
+        <a href="#apply" class="research-item reveal"><span class="tag">Health</span><h3>Affordable Diagnostics</h3><p>Portable imaging tools built for clinics, not just hospital wings.</p><span class="arrow">→</span></a>
+        <a href="#apply" class="research-item reveal"><span class="tag">Climate</span><h3>Urban Heat Mapping</h3><p>Sensor networks that help the city cool smarter as it grows.</p><span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="campus">
+    <div class="wrap">
+      <div class="section-label mono reveal">05 · Campus</div>
+      <h2 class="reveal">A workshop, not a <span class="acid">museum.</span></h2>
+      <p class="lead reveal">Open labs, long studio nights and a courtyard engineered for cross-disciplinary collisions.</p>
+      <div class="campus-grid">
+        <div class="campus-card tall reveal">
+          <div class="campus-art">
+            <div class="block" style="inset:10% 8% auto auto;width:36%;height:34%;"></div>
+            <div class="block" style="inset:auto 20% 12% auto;width:42%;height:30%;border-color:var(--acid);"></div>
+            <div class="block" style="inset:24% auto auto 9%;width:22%;height:22%;"></div>
+          </div>
+          <div class="copy"><h3>Maker Central</h3><p>24/7 prototyping floor with CNC, laser, electronics and mentorship.</p></div>
+        </div>
+        <div class="campus-grid-right">
+          <div class="campus-card reveal">
+            <div class="campus-art">
+              <div class="block" style="inset:18% 10% auto auto;width:28%;height:24%;"></div>
+              <div class="block" style="inset:auto 16% 20% auto;width:38%;height:22%;border-color:var(--lav);"></div>
+            </div>
+            <div class="copy"><h3>The Yard</h3><p>Where engineers talk, test and trade ideas.</p></div>
+          </div>
+          <div class="campus-card reveal">
+            <div class="campus-art">
+              <div class="block" style="inset:14% 8% auto auto;width:30%;height:28%;border-color:var(--orange);"></div>
+              <div class="block" style="inset:auto 22% 16% auto;width:34%;height:20%;"></div>
+            </div>
+            <div class="copy"><h3>Quiet Lab</h3><p>Deep-focus space for the problems that need silence.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="apply" id="apply">
+    <div class="wrap apply-inner">
+      <div>
+        <div class="mono" style="margin-bottom:22px;">Admissions 2026 open</div>
+        <h2>Come build<br />with us.</h2>
+        <p>Applications close March 31. Start now and get a response within three weeks.</p>
+      </div>
+      <a href="mailto:admissions@xyz.edu?subject=XYZ%20Application" class="btn magnetic">Apply now <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">XYZ<span style="color:var(--acid);">.</span></div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="#programs">Programs</a>
+          <a href="#why">Why XYZ</a>
+          <a href="#research">Research</a>
+          <a href="#campus">Campus</a>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <a href="mailto:hello@xyz.edu">hello@xyz.edu</a>
+          <a href="tel:+911123456789">+91 11 2345 6789</a>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+        </div>
+        <div class="footer-col">
+          <h5>Visit</h5>
+          <a href="#">Block X, Green Park</a>
+          <a href="#">South Delhi, 110016</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 XYZ Engineering College</span>
+      <span>Built for builders.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+  document.body.classList.toggle('is-touch', isTouch);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const head = document.getElementById('site-head');
+  const onScroll = () => head.classList.toggle('scrolled', window.scrollY > 20);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Cursor glow
+  const glow = document.createElement('div');
+  glow.className = 'cursor-glow';
+  document.body.prepend(glow);
+
+  if (!isTouch && !reduceMotion) {
+    let glowX = 0, glowY = 0, targetX = 0, targetY = 0;
+    window.addEventListener('pointermove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      glow.style.opacity = 1;
+    }, { passive: true });
+
+    (function followGlow() {
+      glowX += (targetX - glowX) * .12;
+      glowY += (targetY - glowY) * .12;
+      glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
+      requestAnimationFrame(followGlow);
+    })();
+  }
+
+  // Magnetic buttons
+  if (!isTouch && !reduceMotion) {
+    document.querySelectorAll('.magnetic').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        el.style.transform = `translate3d(${x * .18}px, ${y * .22}px, 0)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = 'translate3d(0, 0, 0)';
+      });
+    });
+  }
+
+  // Card tilt
+  if (!isTouch && !reduceMotion) {
+    document.querySelectorAll('.tilt').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - .5;
+        const py = (e.clientY - rect.top) / rect.height - .5;
+        card.style.transform = `perspective(900px) rotateY(${px * 5}deg) rotateX(${py * -5}deg)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+      });
+    });
+  }
+
+  if (window.gsap && !reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray('.reveal').forEach((el, i) => {
+      gsap.fromTo(el, {
+        opacity: 0,
+        y: 32
+      }, {
+        opacity: 1,
+        y: 0,
+        duration: .9,
+        ease: 'power3.out',
+        delay: (i % 3) * .08,
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none'
+        }
+      });
+    });
+
+    // Hero scroll drift
+    gsap.to('.hero-inner', {
+      yPercent: 12,
+      opacity: .5,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+
+    gsap.to('.orb', {
+      yPercent: 15,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1.2
+      }
+    });
+
+    // Parallax campus blocks
+    gsap.utils.toArray('.campus-card').forEach((card) => {
+      gsap.to(card.querySelector('.campus-art'), {
+        yPercent: -12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
+    });
+
+    // Research row shift
+    gsap.utils.toArray('.research-item').forEach((item, i) => {
+      gsap.fromTo(item, {
+        x: i % 2 === 0 ? -46 : 46,
+        opacity: 0
+      }, {
+        x: 0,
+        opacity: 1,
+        duration: .8,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: item,
+          start: 'top 86%',
+          toggleActions: 'play none none none'
+        }
+      });
+    });
+
+    // Stat count-up
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const obj = { n: 0 };
+      gsap.to(obj, {
+        n: target,
+        duration: 1.4,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 86%',
+          once: true
+        },
+        onUpdate: () => {
+          el.textContent = Math.round(obj.n).toLocaleString('en-IN') + suffix;
+        }
+      });
+    });
+  } else if (!reduceMotion) {
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in-view'));
+  }
+</script>
+</body>
+</html>
